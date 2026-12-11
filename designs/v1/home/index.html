@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFNK Wholesale — B2B Menswear from 5 Pieces per Style | Mockup v1</title>
+  <meta name="description" content="DFNK B2B portal: wholesale menswear for GST-registered stores. Minimum order 5 pieces per style, GST invoice, pan-India dispatch.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icon + garment sprite (inline so it works when opened from disk) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-tee" viewBox="0 0 64 64"><path d="M23 8 12 12 4 23l8 5 4-3v31h32V25l4 3 8-5-8-11-11-4c-1.5 4.5-5 7-9 7s-7.5-2.5-9-7Z"/></symbol>
+    <symbol id="g-polo" viewBox="0 0 64 64"><path d="M23 8 12 12 4 23l8 5 4-3v31h32V25l4 3 8-5-8-11-11-4c-1.5 4.5-5 7-9 7s-7.5-2.5-9-7Z"/><path fill="none" d="m26 9 6 8 6-8M32 17v9"/><circle cx="32" cy="20" r="1" fill="rgba(0,0,0,.35)" stroke="none"/><circle cx="32" cy="23.5" r="1" fill="rgba(0,0,0,.35)" stroke="none"/></symbol>
+    <symbol id="g-shirt" viewBox="0 0 64 64"><path d="M23 8 13 12 6 40l7 2 5-15v29h28V27l5 15 7-2-7-28-10-4-9 9Z"/><path fill="none" d="m23 8 3 9h12l3-9M32 17v39"/></symbol>
+    <symbol id="g-jacket" viewBox="0 0 64 64"><path d="M22 8 12 13 6 44l7 2 5-17v27h28V29l5 17 7-2-6-31-10-5-6 4h-8Z"/><path fill="none" d="M32 12v44M21 44h7M36 44h7M26 12h12"/></symbol>
+    <symbol id="g-hoodie" viewBox="0 0 64 64"><path d="M24 10c0-5 3.5-8 8-8s8 3 8 8l9 4 7 28-7 2-5-14v26H20V30l-5 14-7-2 7-28Z"/><path fill="none" d="M26 12c1 5 3.5 7 6 7s5-2 6-7M29 20l-1 7M35 20l1 7M22 46h20"/></symbol>
+    <symbol id="g-track" viewBox="0 0 64 64"><path d="M19 6h26l3 52H37l-5-34-5 34H16Z"/><path fill="none" d="M19 12h26M22 13l-3 45M42 13l3 45"/></symbol>
+    <symbol id="g-bag" viewBox="0 0 64 64"><path d="M12 22h40l-4 36H16Z"/><path fill="none" d="M24 22v-5a8 8 0 0 1 16 0v5M12 30h40"/></symbol>
+
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.1c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.4-.4-.4-.6-.4h-.5Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p><svg class="icon"><use href="#i-shield"/></svg> <span data-hi="केवल GST-रजिस्टर्ड व्यापारियों के लिए B2B पोर्टल">B2B portal for GST-registered businesses only</span></p>
+    <div class="topbar__right">
+      <a href="#" data-screen="WhatsApp sales chat"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp sales: +91 98765 43210</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html" aria-label="DFNK home">DFNK</a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#brands">Brands <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a></li>
+        <li><a href="#categories">Categories <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a></li>
+        <li><a href="#" data-screen="Public page: White label">White label</a></li>
+        <li><a href="#" data-screen="Public page: MOQ &amp; pricing">MOQ &amp; pricing</a></li>
+        <li><a href="#" data-screen="Public page: GST invoice">GST invoice</a></li>
+        <li><a href="#" data-screen="Public page: About / trust">About</a></li>
+      </ul>
+      <div class="nav__mobile-cta">
+        <a class="btn btn--primary btn--block" href="#" data-screen="B4 · Sign-up with GST check">Register as buyer</a>
+        <a class="btn btn--outline btn--block" href="#" data-screen="B5 · Existing store login (OTP)">Login with OTP</a>
+      </div>
+    </nav>
+
+    <form class="search" role="search" data-screen="B2 · Search results">
+      <label class="search__ic" for="q"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search styles</span></label>
+      <input id="q" type="search" placeholder="Search styles, e.g. polo">
+    </form>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost" href="#" data-screen="B5 · Existing store login (OTP)"><svg class="icon"><use href="#i-user"/></svg><span data-hi="लॉगिन">Login</span></a>
+      <a class="btn btn--primary hide-sm" href="#" data-screen="B4 · Sign-up with GST check" data-hi="खरीदार बनें">Register as buyer</a>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg class="icon icon--open"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hi="B2B होलसेल · केवल GST खरीदार">B2B wholesale · GST buyers only</p>
+        <h1 data-hi="प्रति स्टाइल सिर्फ <span>5 पीस</span> से होलसेल मेन्सवियर।">Wholesale menswear from <span>5 pieces</span> per style.</h1>
+        <p class="hero__lead" data-hi="GST बिल। पूरे भारत में डिलीवरी। पाँच ब्रांड, एक लॉगिन।">GST invoice on every order. Pan-India dispatch. Five brands, one login — order online instead of by phone.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#" data-screen="B4 · Sign-up with GST check"><span data-hi="खरीदार के रूप में रजिस्टर करें">Register as buyer</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline btn--lg" href="#" data-screen="B5 · Existing store login (OTP)"><svg class="icon"><use href="#i-phone"/></svg><span data-hi="पुराने स्टोर? OTP से लॉगिन">Existing store? Login with OTP</span></a>
+        </div>
+        <ul class="pills" aria-label="Key terms">
+          <li><svg class="icon"><use href="#i-check"/></svg>MOQ 5 / style</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>GST invoice</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>5 brands, 1 login</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>One-click reorder</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-label="Featured styles">
+        <article class="look look--a">
+          <svg class="garment" style="color:#1e3a5f"><use href="#g-polo"/></svg>
+          <div class="look__meta"><strong>Classic Piqué Polo</strong><span>Richard Paadler · RP-PL01</span></div>
+        </article>
+        <article class="look look--b">
+          <svg class="garment" style="color:#f2f2ee"><use href="#g-tee"/></svg>
+          <div class="look__meta"><strong>Crew Neck Tee</strong><span>DFNK · DF-TS04</span></div>
+        </article>
+        <article class="look look--c">
+          <svg class="garment" style="color:#5b6b3a"><use href="#g-jacket"/></svg>
+          <div class="look__meta"><strong>Bomber Jacket</strong><span>Yorksteadd · YS-JK02</span></div>
+        </article>
+        <article class="look look--d">
+          <svg class="garment" style="color:#9aa7b8"><use href="#g-shirt"/></svg>
+          <div class="look__meta"><strong>Oxford Shirt</strong><span>Carlton London · CL-SH07</span></div>
+        </article>
+        <div class="badge-float">
+          <strong>MOQ 5</strong>
+          <span>Mix sizes within a style</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="stats" aria-label="Catalogue at a glance">
+    <div class="container stats__inner">
+      <div><strong>5</strong><span>brands</span></div>
+      <div><strong>45</strong><span>styles</span></div>
+      <div><strong>25</strong><span>colours</span></div>
+      <div><strong>S–3XL</strong><span>6 sizes</span></div>
+      <div><strong>24 h</strong><span>account approval</span></div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="section" id="brands">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">5 brands · 1 login</p>
+          <h2 data-hi="ब्रांड के अनुसार देखें">Shop by brand</h2>
+        </div>
+        <a class="link-arrow" href="#" data-screen="B2 · All brands">All brands <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="brand-grid">
+        <a class="brand-card" href="#" data-screen="B2 · Brand hub: DFNK">
+          <div class="brand-card__mark bm-dfnk"><span>DFNK</span></div>
+          <div class="brand-card__body"><h3>DFNK</h3><p>From <b>₹149</b> at MOQ 5</p><span class="link-arrow">View styles <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="brand-card" href="#" data-screen="B2 · Brand hub: Carlton London">
+          <div class="brand-card__mark bm-carlton"><span>Carlton<br>London</span></div>
+          <div class="brand-card__body"><h3>Carlton London</h3><p>From <b>₹349</b> at MOQ 5</p><span class="link-arrow">View styles <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="brand-card" href="#" data-screen="B2 · Brand hub: Richard Paadler">
+          <div class="brand-card__mark bm-richard"><span>Richard Paadler</span></div>
+          <div class="brand-card__body"><h3>Richard Paadler</h3><p>From <b>₹299</b> at MOQ 5</p><span class="link-arrow">View styles <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="brand-card" href="#" data-screen="B2 · Brand hub: Yorksteadd">
+          <div class="brand-card__mark bm-york"><span>YORKSTEADD</span></div>
+          <div class="brand-card__body"><h3>Yorksteadd</h3><p>From <b>₹449</b> at MOQ 5</p><span class="link-arrow">View styles <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="brand-card" href="#" data-screen="B2 · Brand hub: Greylongg">
+          <div class="brand-card__mark bm-grey"><span>greylongg</span></div>
+          <div class="brand-card__body"><h3>Greylongg</h3><p>From <b>₹199</b> at MOQ 5</p><span class="link-arrow">View styles <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+      <p class="note">Brand marks shown as text placeholders until DFNK supplies the official logo files.</p>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section section--soft" id="categories">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Ready stock</p>
+          <h2 data-hi="कैटेगरी के अनुसार देखें">Shop by category</h2>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#" data-screen="B2 · Category: T-shirts"><svg class="garment"><use href="#g-tee"/></svg><span>T-shirts</span><small>12 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Polos"><svg class="garment"><use href="#g-polo"/></svg><span>Polos</span><small>9 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Shirts"><svg class="garment"><use href="#g-shirt"/></svg><span>Shirts</span><small>7 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Jackets"><svg class="garment"><use href="#g-jacket"/></svg><span>Jackets</span><small>5 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Hoodies"><svg class="garment"><use href="#g-hoodie"/></svg><span>Hoodies</span><small>6 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Track suits"><svg class="garment"><use href="#g-track"/></svg><span>Track suits</span><small>4 styles</small></a>
+        <a class="cat" href="#" data-screen="B2 · Category: Bags"><svg class="garment"><use href="#g-bag"/></svg><span>Bags</span><small>2 styles</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How ordering works -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div>
+          <p class="eyebrow">Simple, online, GST-ready</p>
+          <h2 data-hi="ऑर्डर कैसे करें">How ordering works</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="steps__num">1</span>
+          <svg class="icon icon--lg"><use href="#i-doc"/></svg>
+          <h3>Register with GSTIN</h3>
+          <p>Business name, GSTIN and mobile OTP. Legal name and state fill in automatically.</p>
+        </li>
+        <li>
+          <span class="steps__num">2</span>
+          <svg class="icon icon--lg"><use href="#i-clock"/></svg>
+          <h3>Get approved in 24 h</h3>
+          <p>DFNK checks your store and unlocks tier prices and live stock.</p>
+        </li>
+        <li>
+          <span class="steps__num">3</span>
+          <svg class="icon icon--lg"><use href="#i-box"/></svg>
+          <h3>Order 5+ per style</h3>
+          <p>Mix sizes within a style. Bigger quantities move you to better price tiers.</p>
+        </li>
+        <li>
+          <span class="steps__num">4</span>
+          <svg class="icon icon--lg"><use href="#i-truck"/></svg>
+          <h3>Pay &amp; track</h3>
+          <p>UPI, net banking or bank transfer. GST invoice and WhatsApp tracking updates.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why DFNK + trust -->
+  <section class="section section--soft" id="why">
+    <div class="container why">
+      <div>
+        <p class="eyebrow">For retailers and resellers</p>
+        <h2 data-hi="स्टोर DFNK से क्यों खरीदते हैं">Why stores buy from DFNK</h2>
+        <ul class="checklist">
+          <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Low minimum order</strong><span>Just 5 pieces per style, sizes mixed as you like.</span></div></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Clear tier pricing</strong><span>5–24, 25–99, 100–499 and 500+ pieces. The price updates as you add quantity.</span></div></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Live stock by size and colour</strong><span>See what is available before you order — no back-and-forth on WhatsApp.</span></div></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><div><strong>Reorder in one click</strong><span>Repeat any past order or keep saved order lists.</span></div></li>
+        </ul>
+      </div>
+      <aside class="trust-card" aria-label="Company details">
+        <h3>Trusted manufacturer &amp; wholesaler</h3>
+        <dl>
+          <div><dt>Since</dt><dd>2009</dd></div>
+          <div><dt>Monthly capacity</dt><dd>1,50,000 pcs</dd></div>
+          <div><dt>Stores buying</dt><dd>20,000+</dd></div>
+          <div><dt>GSTIN</dt><dd>07AABCD1234E1Z5</dd></div>
+          <div><dt>MSME (Udyam)</dt><dd>UDYAM-DL-07-0012345</dd></div>
+        </dl>
+        <a class="link-arrow" href="#" data-screen="Public page: About / trust">Certificates &amp; warehouse photos <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head section__head--center">
+        <div>
+          <p class="eyebrow">Quick answers</p>
+          <h2 data-hi="अक्सर पूछे जाने वाले सवाल">Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What is the minimum order?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>The minimum order is <strong>5 pieces per style</strong>. You can mix sizes within a style — for example 2 S, 2 M and 1 L.</p>
+        </details>
+        <details>
+          <summary>Do you give a GST invoice?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Every order gets a GST invoice with your GSTIN, HSN codes and CGST + SGST or IGST by state. You can download it from your account.</p>
+        </details>
+        <details>
+          <summary>How do I register?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Enter your business name, GSTIN, mobile number (OTP), shop address and store type. Approval takes up to 24 hours. Already buy from DFNK? Your account is ready — just log in with your mobile OTP.</p>
+        </details>
+        <details>
+          <summary>How long does delivery take?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Orders ship in 2–4 days across India. Check your pincode at checkout and get tracking updates on WhatsApp.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Claim account band -->
+  <section class="claim">
+    <div class="container claim__inner">
+      <div>
+        <h2>Already order from DFNK on WhatsApp or phone?</h2>
+        <p>Your store account is ready. Log in with your mobile number and start ordering online in under 2 minutes.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="#" data-screen="B5 · Existing store login (OTP)"><svg class="icon"><use href="#i-phone"/></svg>Login with OTP</a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="logo logo--light" href="index.html">DFNK</a>
+      <p>Wholesale menswear for GST-registered stores across India.</p>
+    </div>
+    <div>
+      <h4>DFNK</h4>
+      <ul>
+        <li><a href="#" data-screen="Public page: About / trust">About</a></li>
+        <li><a href="#" data-screen="Public page: About / trust">Trust &amp; certifications</a></li>
+        <li><a href="#" data-screen="Public page: Contact">Contact</a></li>
+        <li><a href="#" data-screen="WhatsApp sales chat">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Buy</h4>
+      <ul>
+        <li><a href="#" data-screen="Public page: MOQ &amp; pricing">MOQ &amp; pricing</a></li>
+        <li><a href="#" data-screen="Public page: GST invoice">GST invoice</a></li>
+        <li><a href="#" data-screen="Public page: Shipping">Shipping</a></li>
+        <li><a href="#" data-screen="Public page: Returns">Returns</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Brands</h4>
+      <ul>
+        <li><a href="#" data-screen="B2 · Brand hub: DFNK">DFNK</a></li>
+        <li><a href="#" data-screen="B2 · Brand hub: Carlton London">Carlton London</a></li>
+        <li><a href="#" data-screen="B2 · Brand hub: Richard Paadler">Richard Paadler</a></li>
+        <li><a href="#" data-screen="B2 · Brand hub: Yorksteadd">Yorksteadd</a></li>
+        <li><a href="#" data-screen="B2 · Brand hub: Greylongg">Greylongg</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© DFNK. All rights reserved.</span>
+    <span>GSTIN 07AABCD1234E1Z5 · MSME UDYAM-DL-07-0012345 · Okhla Industrial Area Phase II, New Delhi 110020</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-screen="WhatsApp sales chat" aria-label="Chat with sales on WhatsApp"><svg class="icon"><use href="#i-wa"/></svg><span>Sales</span></a>
+<div class="mockup-tag" aria-hidden="true">Mockup · B1 Home · v1 “Clean Trade” · demo data</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

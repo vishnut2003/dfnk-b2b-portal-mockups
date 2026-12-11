@@ -18,7 +18,7 @@ When a mockup and the MoU disagree, follow the MoU and flag the difference to th
 - **Five brands, one site:** DFNK, Carlton London, Richard Paadler, Yorksteadd, Greylongg. Each brand hub carries its own identity inside the DFNK shell. Spelling is **Paadler** (double a) — always.
 - **MOQ 5 pieces per style**, sizes can be mixed within a style.
 - **Tier pricing** per style: 5–24, 25–99, 100–499, 500+ (500+ = "Quote").
-- **Price gate:** logged-out users see only "From ₹___ at MOQ 5". Tier prices, stock, cart and checkout unlock after GST approval.
+- **Price gate:** logged-out users see only "From ₹299 at MOQ 5". Tier prices, stock, cart and checkout unlock after GST approval.
 - **Inventory:** 45 styles × 25 colours × 6 sizes (S, M, L, XL, XXL, 3XL) = up to 6,750 variants. SKU format `BRAND-STYLE-COLOUR-SIZE`, e.g. `RP-PL01-NVY-M`.
 - Buyers are shop owners ordering mostly **from phones on 4G**. Design mobile-first.
 
@@ -49,15 +49,24 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
 ## How to build the mockups
 
 - **Plain static HTML + CSS** (small vanilla JS only for interactions worth demonstrating, e.g. order grid totals, MOQ warning, tier switch, tabs). No framework, no build step, no backend. Every page must open by double-clicking the file and also work when published as a shareable link.
-- Structure:
+- Structure — one folder per design direction (`vN`), one self-contained folder per screen inside it:
   ```
-  index.html            ← gallery/landing linking every screen, grouped Public / Buyer / Admin / Mobile, with status (Draft / In review / Approved)
-  assets/css/tokens.css ← colours, fonts, spacing, radii as CSS variables
-  assets/css/base.css   ← shared components (header, footer, buttons, pills, tables, grid cells, admin sidebar)
-  assets/img/           ← logos and placeholder imagery
-  pages/b01-home.html … pages/b15-mobile.html
+  designs/
+  ├── index.html              ← picker linking each direction/screen for the client
+  ├── v1/home/                ← v1 "Clean Trade"       (navy + green, Inter)
+  │   ├── index.html
+  │   ├── css/style.css       ← CSS variables (tokens) at top, then components, then responsive
+  │   ├── js/main.js          ← menu, FAQ accordion, EN/हिं toggle, demo order grid, "mockup" toasts
+  │   └── images/             ← SVG favicon/patterns
+  ├── v2/home/                ← v2 "Editorial Fashion" (cream + rust, Playfair + Inter)
+  └── v3/home/                ← v3 "Wholesale Utility" (charcoal + saffron, Manrope)
   ```
-- Name files after their wireframe code (`b06-product-order-grid.html`) so feedback can reference "B6" unambiguously.
+  Next screens go in as siblings: `designs/v1/category/`, `designs/v1/product/`, etc. Each screen folder must open on its own (no paths outside its folder).
+- **Status:** v1–v3 are three competing B1 Home directions awaiting the client's pick (as of 11 Dec 2026). Once one is chosen, build the remaining screens only in that direction's folder.
+- Links to screens not built yet use `data-screen="B4 · Sign-up with GST check"`; `main.js` shows a toast instead of navigating. Keep `main.js` identical across versions.
+- Garment/icon SVGs are an inline `<symbol>` sprite in each page (external `<use>` fails on `file://`). Outer `<svg class="garment">` needs `aspect-ratio: 1` because it has no viewBox.
+- Don't put `backdrop-filter`/`transform` on the sticky header — it breaks the `position: fixed` mobile nav inside it.
+- Screenshot check (headless Chrome): desktop `--window-size=1440,5200`; for mobile, load the page in a 390px-wide `<iframe>` wrapper (headless enforces a min window width).
 - Every page is responsive; check at 375 px (phone) and 1440 px (desktop). B15 may also show phones side-by-side in device frames.
 - Keep shared pieces (header logged-out, header logged-in, admin shell, footer) identical across pages — copy from one source, don't redesign per page.
 - Add a small fixed "Mockup · B6 · v1" label in a corner of each page so screenshots and feedback stay traceable. Bump the version on each revision round.
@@ -66,7 +75,10 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
 
 - **Brand:** use DFNK's logo, colours and fonts once supplied. Until then, keep everything in `tokens.css` as clearly named placeholders so a swap is one file. Do not invent brand logos for the five brands — use neutral text/wordmark placeholders labelled as such.
 - **B2B tone, not retail.** Never use: "Add to Cart" (use **"Add to order"**), star ratings, "instant online discount", consumer copy, "Hello, firstname".
-- **Prices:** show as `₹___` unless the user gives real numbers — DFNK sets prices. Do not fabricate prices.
+- **No `___` placeholders.** Use realistic demo values instead (user decision, 11 Dec 2026), keep them consistent across screens, and label pages "demo data" in the mockup tag. Real figures replace them when DFNK supplies them. Current demo set:
+  - From-prices at MOQ 5: DFNK ₹149, Carlton London ₹349, Richard Paadler ₹299, Yorksteadd ₹449, Greylongg ₹199. RP-PL01 tiers: ₹299 / ₹279 / ₹259 / Quote.
+  - Styles per brand: 14 / 8 / 9 / 6 / 8 (= 45). Per category: T-shirts 12, Polos 9, Shirts 7, Jackets 5, Hoodies 6, Track suits 4, Bags 2 (= 45).
+  - Company: since 2009, capacity 1,50,000 pcs/month, 20,000+ stores, GSTIN `07AABCD1234E1Z5`, `UDYAM-DL-07-0012345`, Okhla Industrial Area Phase II, New Delhi 110020, WhatsApp +91 98765 43210.
 - **Answer-first copy** on public pages: the first line states the fact with its number ("Minimum order is 5 pieces per style. Sizes can be mixed.").
 - **Specs in HTML tables** (fabric, GSM, fit, HSN, pack, origin), not images.
 - Out-of-stock grid cells greyed and disabled; low stock in amber; zero in red. Stock number shown under each cell.
