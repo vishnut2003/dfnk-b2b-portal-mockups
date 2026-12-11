@@ -40,6 +40,7 @@
     <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.1c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.4-.4-.4-.6-.4h-.5Z"/></symbol>
   </defs>
 </svg>
@@ -49,45 +50,109 @@
 <!-- Top bar -->
 <div class="topbar">
   <div class="container topbar__inner">
-    <p><svg class="icon"><use href="#i-shield"/></svg> <span>B2B portal for GST-registered businesses only</span></p>
+    <ul class="topbar__usp" aria-label="Trade terms">
+      <li><svg class="icon"><use href="#i-shield"/></svg> GST-registered businesses only</li>
+      <li><svg class="icon"><use href="#i-doc"/></svg> GST invoice on every order</li>
+      <li><svg class="icon"><use href="#i-truck"/></svg> Pan-India dispatch</li>
+    </ul>
     <div class="topbar__right">
-      <a href="#" data-screen="WhatsApp sales chat"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp sales: +91 98765 43210</a>
+      <a href="#" data-screen="B9 · Buyer account: track order">Track order</a>
+      <a href="#" data-screen="Public page: FAQ">Help &amp; FAQ</a>
+      <a class="topbar__wa" href="#" data-screen="WhatsApp sales chat"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp sales: +91 98765 43210</a>
     </div>
   </div>
 </div>
 
 <!-- Header -->
 <header class="site-header">
-  <div class="container header__inner">
-    <a class="logo" href="index.html" aria-label="DFNK home">DFNK</a>
-
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="#brands">Brands <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a></li>
-        <li><a href="#categories">Categories <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a></li>
-        <li><a href="#" data-screen="Public page: White label">White label</a></li>
-        <li><a href="#" data-screen="Public page: MOQ &amp; pricing">MOQ &amp; pricing</a></li>
-        <li><a href="#" data-screen="Public page: GST invoice">GST invoice</a></li>
-        <li><a href="#" data-screen="Public page: About / trust">About</a></li>
-      </ul>
-      <div class="nav__mobile-cta">
-        <a class="btn btn--primary btn--block" href="#" data-screen="B4 · Sign-up with GST check">Register as buyer</a>
-        <a class="btn btn--outline btn--block" href="#" data-screen="B5 · Existing store login (OTP)">Login with OTP</a>
-      </div>
-    </nav>
-
-    <form class="search" role="search" data-screen="B2 · Search results">
-      <label class="search__ic" for="q"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search styles</span></label>
-      <input id="q" type="search" placeholder="Search styles, e.g. polo">
-    </form>
-
-    <div class="header__actions">
-      <a class="btn btn--ghost" href="#" data-screen="B5 · Existing store login (OTP)"><svg class="icon"><use href="#i-user"/></svg><span>Login</span></a>
-      <a class="btn btn--primary hide-sm" href="#" data-screen="B4 · Sign-up with GST check">Register as buyer</a>
+  <div class="header__main">
+    <div class="container header__inner">
       <button class="menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
         <svg class="icon icon--open"><use href="#i-menu"/></svg>
         <svg class="icon icon--close"><use href="#i-close"/></svg>
       </button>
+
+      <a class="logo" href="index.html" aria-label="DFNK Wholesale home">
+        <span class="logo__mark">DFNK</span>
+        <span class="logo__sub">Wholesale<br>B2B portal</span>
+      </a>
+
+      <form class="search" role="search" data-screen="B2 · Search results">
+        <label class="sr-only" for="q-scope">Search in</label>
+        <div class="search__scope">
+          <select id="q-scope">
+            <option>All brands</option>
+            <option>DFNK</option>
+            <option>Carlton London</option>
+            <option>Richard Paadler</option>
+            <option>Yorksteadd</option>
+            <option>Greylongg</option>
+          </select>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+        <label class="sr-only" for="q">Search styles</label>
+        <input id="q" type="search" placeholder="Search polo, hoodie or RP-PL01">
+        <button class="search__btn" type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      </form>
+
+      <div class="header__actions">
+        <a class="hdr-link" href="#" data-screen="B5 · Existing store login (OTP)">
+          <span class="hdr-link__ic"><svg class="icon"><use href="#i-user"/></svg></span>
+          <span class="hdr-link__txt"><small>Existing store?</small><strong>Login</strong></span>
+        </a>
+        <a class="btn btn--primary hdr-cta" href="#" data-screen="B4 · Sign-up with GST check"><span>Register as buyer</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header__nav">
+    <div class="container header__nav-inner">
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li class="has-mega">
+            <a href="#brands">Brands <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a>
+            <div class="mega mega--brands">
+              <p class="mega__title">5 brands · 1 login</p>
+              <ul class="mega__brands">
+                <li><a href="#" data-screen="B2 · Brand hub: DFNK"><span class="mega__bm bm-dfnk">DFNK</span><span><b>DFNK</b><small>14 styles · from ₹149</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Brand hub: Carlton London"><span class="mega__bm bm-carlton">CL</span><span><b>Carlton London</b><small>8 styles · from ₹349</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Brand hub: Richard Paadler"><span class="mega__bm bm-richard">RP</span><span><b>Richard Paadler</b><small>9 styles · from ₹299</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Brand hub: Yorksteadd"><span class="mega__bm bm-york">YS</span><span><b>Yorksteadd</b><small>6 styles · from ₹449</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Brand hub: Greylongg"><span class="mega__bm bm-grey">gl</span><span><b>Greylongg</b><small>8 styles · from ₹199</small></span></a></li>
+              </ul>
+              <a class="mega__all" href="#" data-screen="B2 · Category: all styles">View all 45 styles <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+            </div>
+          </li>
+          <li class="has-mega">
+            <a href="#categories">Categories <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a>
+            <div class="mega mega--cats">
+              <p class="mega__title">Shop by category</p>
+              <ul class="mega__cats">
+                <li><a href="#" data-screen="B2 · Category: T-shirts"><svg class="garment"><use href="#g-tee"/></svg><span><b>T-shirts</b><small>12 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Polos"><svg class="garment"><use href="#g-polo"/></svg><span><b>Polos</b><small>9 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Shirts"><svg class="garment"><use href="#g-shirt"/></svg><span><b>Shirts</b><small>7 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Jackets"><svg class="garment"><use href="#g-jacket"/></svg><span><b>Jackets</b><small>5 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Hoodies"><svg class="garment"><use href="#g-hoodie"/></svg><span><b>Hoodies</b><small>6 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Track suits"><svg class="garment"><use href="#g-track"/></svg><span><b>Track suits</b><small>4 styles</small></span></a></li>
+                <li><a href="#" data-screen="B2 · Category: Bags"><svg class="garment"><use href="#g-bag"/></svg><span><b>Bags</b><small>2 styles</small></span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="#" data-screen="Public page: White label">White label</a></li>
+          <li><a href="#" data-screen="Public page: MOQ &amp; pricing">MOQ &amp; pricing</a></li>
+          <li><a href="#" data-screen="Public page: GST invoice">GST invoice</a></li>
+          <li><a href="#" data-screen="Public page: About / trust">About</a></li>
+        </ul>
+        <div class="nav__mobile-cta">
+          <a class="btn btn--primary btn--block" href="#" data-screen="B4 · Sign-up with GST check">Register as buyer</a>
+          <a class="btn btn--outline btn--block" href="#" data-screen="B5 · Existing store login (OTP)">Login with OTP</a>
+        </div>
+      </nav>
+
+      <a class="price-gate" href="#" data-screen="B4 · Sign-up with GST check">
+        <svg class="icon icon--sm"><use href="#i-lock"/></svg>
+        <span>From <b>₹149</b> at MOQ 5 · <u>Register to unlock tier prices</u></span>
+      </a>
     </div>
   </div>
 </header>
