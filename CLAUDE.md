@@ -69,13 +69,13 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
 - Screenshot check (headless Chrome): desktop `--window-size=1440,5200`; for mobile, load the page in a 390px-wide `<iframe>` wrapper (headless enforces a min window width).
 - Every page is responsive; check at 375 px (phone) and 1440 px (desktop). B15 may also show phones side-by-side in device frames.
 - Keep shared pieces (header logged-out, header logged-in, admin shell, footer) identical across pages — copy from one source, don't redesign per page.
-- Add a small fixed "Mockup · B6 · v1" label in a corner of each page so screenshots and feedback stay traceable. Bump the version on each revision round.
+- **No on-page "Mockup · …" badge.** The user asked to remove it from all designs (11 Dec 2026). Track screen/version/round in the `<title>`, folder name and `index.html` picker instead.
 
 ## Design rules
 
 - **Brand:** use DFNK's logo, colours and fonts once supplied. Until then, keep everything in `tokens.css` as clearly named placeholders so a swap is one file. Do not invent brand logos for the five brands — use neutral text/wordmark placeholders labelled as such.
 - **B2B tone, not retail.** Never use: "Add to Cart" (use **"Add to order"**), star ratings, "instant online discount", consumer copy, "Hello, firstname".
-- **No `___` placeholders.** Use realistic demo values instead (user decision, 11 Dec 2026), keep them consistent across screens, and label pages "demo data" in the mockup tag. Real figures replace them when DFNK supplies them. Current demo set:
+- **No `___` placeholders.** Use realistic demo values instead (user decision, 11 Dec 2026), keep them consistent across screens. Real figures replace them when DFNK supplies them. Current demo set:
   - From-prices at MOQ 5: DFNK ₹149, Carlton London ₹349, Richard Paadler ₹299, Yorksteadd ₹449, Greylongg ₹199. RP-PL01 tiers: ₹299 / ₹279 / ₹259 / Quote.
   - Styles per brand: 14 / 8 / 9 / 6 / 8 (= 45). Per category: T-shirts 12, Polos 9, Shirts 7, Jackets 5, Hoodies 6, Track suits 4, Bags 2 (= 45).
   - Company: since 2009, capacity 1,50,000 pcs/month, 20,000+ stores, GSTIN `07AABCD1234E1Z5`, `UDYAM-DL-07-0012345`, Okhla Industrial Area Phase II, New Delhi 110020, WhatsApp +91 98765 43210.
