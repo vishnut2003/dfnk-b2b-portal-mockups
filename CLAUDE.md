@@ -58,11 +58,10 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
   │   ├── css/style.css       ← CSS variables (tokens) at top, then components, then responsive
   │   ├── js/main.js          ← menu, FAQ accordion, demo order grid, "mockup" toasts
   │   └── images/             ← SVG favicon/patterns
-  ├── v2/home/                ← v2 "Editorial Fashion" (cream + rust, Playfair + Inter)
-  └── v3/home/                ← v3 "Wholesale Utility" (charcoal + saffron, Manrope)
+  └── v2/home/                ← v2 "Editorial Fashion" (cream + rust, Playfair + Inter)
   ```
   Next screens go in as siblings: `designs/v1/category/`, `designs/v1/product/`, etc. Each screen folder must open on its own (no paths outside its folder).
-- **Status:** v1–v3 are three competing B1 Home directions awaiting the client's pick (as of 11 Dec 2026). Once one is chosen, build the remaining screens only in that direction's folder.
+- **Status:** v1 and v2 are two competing B1 Home directions awaiting the client's pick (as of 11 Dec 2026). v3 "Wholesale Utility" was dropped at the user's request (11 Dec 2026). Once one is chosen, build the remaining screens only in that direction's folder.
 - Links to screens not built yet use `data-screen="B4 · Sign-up with GST check"`; `main.js` shows a toast instead of navigating. Keep `main.js` identical across versions.
 - Garment/icon SVGs are an inline `<symbol>` sprite in each page (external `<use>` fails on `file://`). Outer `<svg class="garment">` needs `aspect-ratio: 1` because it has no viewBox.
 - Don't put `backdrop-filter`/`transform` on the sticky header — it breaks the `position: fixed` mobile nav inside it.

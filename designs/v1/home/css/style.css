@@ -145,7 +145,7 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
 .mega__all:hover { background: none !important; }
 .mega--cats { width: 600px; }
 .mega__cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; }
-.mega__cats .garment { width: 40px; height: 40px; color: #dbe5f1; stroke: var(--navy-2); stroke-width: 1.6; flex: none; }
+.mega__thumb { width: 44px; height: 44px; border-radius: var(--radius-sm); object-fit: cover; flex: none; background: var(--soft); }
 
 .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--line); background: #fff; border-radius: var(--radius-sm); color: var(--navy); flex: none; }
 .menu-btn .icon--close { display: none; }
@@ -191,7 +191,9 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
 .brand-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .brand-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .brand-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
-.brand-card__mark { aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 16px; }
+.brand-card__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+.brand-card__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform .5s ease; }
+.brand-card:hover .brand-card__img img { transform: scale(1.05); }
 .brand-card__body { padding: 16px; display: grid; gap: 4px; }
 .brand-card h3 { font-size: 17px; }
 .brand-card p { font-size: 14px; color: var(--muted); }
@@ -205,12 +207,14 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
 
 /* Categories */
 .cat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
-.cat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 12px 18px; display: grid; justify-items: center; gap: 4px; text-align: center; color: var(--navy-2); transition: border-color .15s, box-shadow .15s, transform .15s; }
-.cat .garment { width: 56px; height: 56px; color: #dbe5f1; stroke: var(--navy-2); stroke-width: 1.6; margin-bottom: 8px; transition: color .15s; }
-.cat span { font-weight: 600; color: var(--ink); }
+.cat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: center; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.cat__img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
+.cat__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform .5s ease; }
+.cat__body { display: grid; gap: 2px; padding: 12px 10px 14px; border-top: 1px solid var(--line); }
+.cat__body span { font-weight: 600; color: var(--ink); }
 .cat small { color: var(--muted); font-size: 13px; }
 .cat:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-2px); }
-.cat:hover .garment { color: var(--green-soft); }
+.cat:hover .cat__img img { transform: scale(1.06); }
 
 /* Steps */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; position: relative; }
@@ -342,7 +346,13 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
   .section__head { flex-direction: column; align-items: flex-start; }
   .section__head--center { align-items: center; }
   .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .brand-card__mark { aspect-ratio: 16 / 10; }
+  .brand-card__img { aspect-ratio: 4 / 5; }
+  .brand-card p { font-size: 13px; }
+  .brand-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+  .brand-card:first-child .brand-card__img { width: 46%; flex: none; }
+  .brand-card:first-child .brand-card__body { align-content: center; }
+  .cat:last-child { grid-column: 1 / -1; }
+  .cat:last-child .cat__img { aspect-ratio: 2 / 1; }
   .bm-dfnk { font-size: 22px; } .bm-carlton, .bm-grey { font-size: 19px; } .bm-richard { font-size: 18px; } .bm-york { font-size: 12px; }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: 1fr; }
