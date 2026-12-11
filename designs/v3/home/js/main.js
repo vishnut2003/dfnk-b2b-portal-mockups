@@ -33,21 +33,6 @@
     })
   );
 
-  /* EN / हिं toggle: elements carry their Hindi text in data-hi */
-  const setLang = (lang) => {
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-hi]').forEach((el) => {
-      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
-      el.innerHTML = lang === 'hi' ? el.dataset.hi : el.dataset.en;
-    });
-    document.querySelectorAll('[data-lang]').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang))
-    );
-  };
-  document.querySelectorAll('[data-lang]').forEach((b) =>
-    b.addEventListener('click', () => setLang(b.dataset.lang))
-  );
-
   /* Demo order grid: live style total + MOQ 5 check (used where [data-order-grid] exists) */
   document.querySelectorAll('[data-order-grid]').forEach((grid) => {
     const inputs = grid.querySelectorAll('input[type="number"]');

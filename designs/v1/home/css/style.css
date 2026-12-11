@@ -71,9 +71,6 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
 .topbar .icon { width: 16px; height: 16px; }
 .topbar a:hover { color: #fff; }
 .topbar__right { display: flex; align-items: center; gap: 18px; }
-.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 2px; }
-.lang button { background: none; border: 0; color: inherit; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; min-height: 26px; }
-.lang button[aria-pressed="true"] { background: #fff; color: var(--navy); }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); transition: box-shadow .2s; }

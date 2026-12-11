@@ -63,10 +63,6 @@ button { font: inherit; cursor: pointer; }
 /* ---------- Announce ---------- */
 .announce { background: var(--ink); color: #d8cfc2; font-size: 12.5px; letter-spacing: .06em; }
 .announce__inner { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 38px; position: relative; }
-.announce .lang { position: absolute; right: 28px; }
-.lang { display: inline-flex; gap: 2px; }
-.lang button { background: none; border: 0; color: inherit; padding: 4px 8px; font-size: 12px; min-height: 28px; opacity: .6; }
-.lang button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
@@ -240,9 +236,7 @@ button { font: inherit; cursor: pointer; }
 
 @media (max-width: 720px) {
   .container { padding: 0 20px; }
-  .announce__inner { justify-content: space-between; }
-  .announce p { font-size: 11px; letter-spacing: .03em; }
-  .announce .lang { position: static; }
+  .announce p { font-size: 11px; letter-spacing: .03em; text-align: center; }
   .hide-sm { display: none; }
   .show-sm { display: inline; }
   .header__actions { gap: 4px; }

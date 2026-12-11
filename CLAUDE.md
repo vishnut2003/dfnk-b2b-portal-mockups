@@ -56,7 +56,7 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
   ├── v1/home/                ← v1 "Clean Trade"       (navy + green, Inter)
   │   ├── index.html
   │   ├── css/style.css       ← CSS variables (tokens) at top, then components, then responsive
-  │   ├── js/main.js          ← menu, FAQ accordion, EN/हिं toggle, demo order grid, "mockup" toasts
+  │   ├── js/main.js          ← menu, FAQ accordion, demo order grid, "mockup" toasts
   │   └── images/             ← SVG favicon/patterns
   ├── v2/home/                ← v2 "Editorial Fashion" (cream + rust, Playfair + Inter)
   └── v3/home/                ← v3 "Wholesale Utility" (charcoal + saffron, Manrope)
@@ -86,7 +86,7 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
 - WhatsApp is the main sales/help channel: click-to-WhatsApp buttons, fixed WhatsApp button on mobile.
 - Large tap targets (≥44 px), readable on small phones, light pages (built for 4G — avoid heavy images/animations).
 - Accessible: real labels on inputs, sufficient contrast, visible focus states.
-- Hindi + English is a "should have" — design layouts that tolerate longer Hindi strings; add a language toggle in the header.
+- **No language toggle.** The EN/हिं switch was removed from the mockups at the user's request (11 Dec 2026). English only; do not add it back unless asked. (The MoU lists Hindi as a "should have" to confirm at discovery.)
 
 ## Sample data
 
