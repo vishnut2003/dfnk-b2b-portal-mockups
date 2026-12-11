@@ -18,7 +18,7 @@ When a mockup and the MoU disagree, follow the MoU and flag the difference to th
 - **Five brands, one site:** DFNK, Carlton London, Richard Paadler, Yorksteadd, Greylongg. Each brand hub carries its own identity inside the DFNK shell. Spelling is **Paadler** (double a) — always.
 - **MOQ 5 pieces per style**, sizes can be mixed within a style.
 - **Tier pricing** per style: 5–24, 25–99, 100–499, 500+ (500+ = "Quote").
-- **Price gate:** logged-out users see only "From ₹299 at MOQ 5". Tier prices, stock, cart and checkout unlock after GST approval.
+- **Price gate:** logged-out users see **no prices at all**, not even "From ₹X" (user decision, 11 Dec 2026, which overrides the MoU wireframe's "From ₹299 at MOQ 5"). Show "Prices after GST approval" with a lock icon instead. Prices, tier prices, stock, cart and checkout unlock only after GST approval/login.
 - **Inventory:** 45 styles × 25 colours × 6 sizes (S, M, L, XL, XXL, 3XL) = up to 6,750 variants. SKU format `BRAND-STYLE-COLOUR-SIZE`, e.g. `RP-PL01-NVY-M`.
 - Buyers are shop owners ordering mostly **from phones on 4G**. Design mobile-first.
 
@@ -75,7 +75,7 @@ Order of work per the MoU: **mobile designs first, then desktop**, then brand hu
 - **Brand:** use DFNK's logo, colours and fonts once supplied. Until then, keep everything in `tokens.css` as clearly named placeholders so a swap is one file. Do not invent brand logos for the five brands — use neutral text/wordmark placeholders labelled as such.
 - **B2B tone, not retail.** Never use: "Add to Cart" (use **"Add to order"**), star ratings, "instant online discount", consumer copy, "Hello, firstname".
 - **No `___` placeholders.** Use realistic demo values instead (user decision, 11 Dec 2026), keep them consistent across screens. Real figures replace them when DFNK supplies them. Current demo set:
-  - From-prices at MOQ 5: DFNK ₹149, Carlton London ₹349, Richard Paadler ₹299, Yorksteadd ₹449, Greylongg ₹199. RP-PL01 tiers: ₹299 / ₹279 / ₹259 / Quote.
+  - From-prices at MOQ 5 (logged-in screens only): DFNK ₹149, Carlton London ₹349, Richard Paadler ₹299, Yorksteadd ₹449, Greylongg ₹199. RP-PL01 tiers: ₹299 / ₹279 / ₹259 / Quote.
   - Styles per brand: 14 / 8 / 9 / 6 / 8 (= 45). Per category: T-shirts 12, Polos 9, Shirts 7, Jackets 5, Hoodies 6, Track suits 4, Bags 2 (= 45).
   - Company: since 2009, capacity 1,50,000 pcs/month, 20,000+ stores, GSTIN `07AABCD1234E1Z5`, `UDYAM-DL-07-0012345`, Okhla Industrial Area Phase II, New Delhi 110020, WhatsApp +91 98765 43210.
 - **Answer-first copy** on public pages: the first line states the fact with its number ("Minimum order is 5 pieces per style. Sizes can be mixed.").

@@ -198,6 +198,8 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
 .brand-card h3 { font-size: 17px; }
 .brand-card p { font-size: 14px; color: var(--muted); }
 .brand-card p b { color: var(--ink); }
+.brand-card__lock { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.brand-card__lock .icon { color: var(--green); flex: none; }
 .brand-card .link-arrow { margin-top: 6px; font-size: 14px; }
 .bm-dfnk { background: var(--navy); color: #fff; font-weight: 800; font-size: 28px; letter-spacing: .3em; }
 .bm-carlton { background: #efe9df; color: #3b2f22; font-family: Georgia, "Times New Roman", serif; font-size: 24px; line-height: 1.1; }
@@ -348,6 +350,7 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(3px);
   .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .brand-card__img { aspect-ratio: 4 / 5; }
   .brand-card p { font-size: 13px; }
+  .brand-card__lock { white-space: normal; }
   .brand-card:first-child { grid-column: 1 / -1; flex-direction: row; }
   .brand-card:first-child .brand-card__img { width: 46%; flex: none; }
   .brand-card:first-child .brand-card__body { align-content: center; }
